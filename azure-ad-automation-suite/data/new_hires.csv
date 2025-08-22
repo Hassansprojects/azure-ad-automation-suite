@@ -1,0 +1,3 @@
+FirstName,LastName,UserPrincipalName,Department,JobTitle,ManagerUPN,LicenseSkuId
+Ava,Lopez,ava.lopez@contoso.com,IT,SysAdmin,j.smith@contoso.com,ENTERPRISEPREMIUM
+Liam,Chen,liam.chen@contoso.com,Finance,Analyst,,STANDARDPACK

@@ -1,0 +1,29 @@
+name: Deploy Azure AD Automation Suite
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'deploy/**'
+      - '.github/workflows/deploy.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy Bicep
+        uses: azure/cli@v2
+        with:
+          inlineScript: |
+            az group create -n ${{ vars.RG_NAME }} -l ${{ vars.LOCATION }}
+            az deployment group create -g ${{ vars.RG_NAME }} -f deploy/bicep/main.bicep -p environmentName=${{ vars.ENV_NAME }} location=${{ vars.LOCATION }}

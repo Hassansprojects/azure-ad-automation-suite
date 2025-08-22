@@ -1,0 +1,6 @@
+// Risky sign-ins (last 7 days)
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where RiskDetail != 'none' or RiskLevelDuringSignIn != 'none'
+| project TimeGenerated, UserPrincipalName, RiskLevelDuringSignIn, RiskDetail, IPAddress
+| order by TimeGenerated desc

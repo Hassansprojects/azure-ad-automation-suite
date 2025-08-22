@@ -1,0 +1,4 @@
+// Example synthetic metric for provisioning SLA from Automation jobs (if sent as custom logs)
+AzureDiagnostics
+| where ResourceProvider == 'MICROSOFT.AUTOMATION' and Category == 'JobLogs'
+| summarize avg_duration_s = avg(todouble(DurationMs)/1000.0), jobs = count() by bin(TimeGenerated, 1h)

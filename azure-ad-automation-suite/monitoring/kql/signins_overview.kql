@@ -1,0 +1,5 @@
+// Sign-ins by result and location (last 24h)
+SigninLogs
+| where TimeGenerated > ago(24h)
+| summarize Count = count() by ResultType, Location = tostring(LocationDetails.countryOrRegion)
+| order by Count desc

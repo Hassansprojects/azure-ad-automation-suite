@@ -1,0 +1,51 @@
+{
+  "type": "AdaptiveCard",
+  "body": [
+    {
+      "type": "TextBlock",
+      "weight": "Bolder",
+      "size": "Large",
+      "text": "Approve Access Request?"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${DisplayName} requests access",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "UPN",
+          "value": "${UserPrincipalName}"
+        },
+        {
+          "title": "Group",
+          "value": "${GroupName}"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Approve",
+      "data": {
+        "action": "approve",
+        "upn": "${UserPrincipalName}",
+        "group": "${GroupName}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Deny",
+      "data": {
+        "action": "deny",
+        "upn": "${UserPrincipalName}",
+        "group": "${GroupName}"
+      }
+    }
+  ],
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.4"
+}
